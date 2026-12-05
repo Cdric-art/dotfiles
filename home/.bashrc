@@ -19,3 +19,5 @@ eval "$(starship init bash)"
 export _ZO_DOCTOR=0
 eval "$(zoxide init bash)"
 export PATH="$HOME/.local/bin:$PATH"
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"

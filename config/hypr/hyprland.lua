@@ -34,6 +34,7 @@ hl.monitor({
 local terminal = "kitty"
 local fileManager = "dolphin"
 local menu = "wofi --show drun"
+local browser = "firefox"
 
 -------------------
 ---- AUTOSTART ----
@@ -53,8 +54,6 @@ hl.on("hyprland.start", function()
 	-- Déverrouille KWallet avec le mot de passe de session (PAM, paquet kwallet-pam)
 	-- (sortie dans le journal : journalctl -b -t pam_kwallet_init)
 	hl.exec_cmd("systemd-cat -t pam_kwallet_init sh -x /usr/lib/pam_kwallet_init")
-	-- ChatGPT Desktop : lancement 5 secondes après le démarrage de la session
-	hl.exec_cmd("sleep 5 && chatgpt")
 	-- Hermes Desktop : lancement après 5 secondes, sans reconstruire l’application
 	hl.exec_cmd('sleep 5 && exec "$HOME/.local/bin/hermes" desktop --skip-build')
 	-- kDrive (AUR kdrive-bin) : attend la Waybar (tray) et le service de secrets (KWallet, max 30 s)
@@ -282,6 +281,7 @@ hl.bind(
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 )
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())

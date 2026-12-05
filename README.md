@@ -35,8 +35,7 @@ repris d'Omarchy. Police unique : **Iosevka Nerd Font**.
 | `config/fastfetch/` | `~/.config/fastfetch/` | Logo Arch (`archlinux.png`, affiché par le protocole graphique de kitty) |
 | `config/nvim/` | `~/.config/nvim/` | LazyVim |
 | `config/zed/` | `~/.config/zed/` | Éditeur Zed + thème `themes/ghost.json` |
-| `config/starship.toml` | `~/.config/` | Prompt + profil `claude-code` (status line de Claude Code) |
-| `claude/statusline.sh` | `~/.claude/` | Status line de Claude Code : starship + niveau d'effort |
+| `config/starship.toml` | `~/.config/` | Prompt Starship |
 | `config/git/` | `~/.config/git/` | Alias et réglages Git (section `[user]` retirée) |
 | `config/gtk-3.0/`, `config/gtk-4.0/` | `~/.config/` | Couleurs Ghost pour libadwaita (GTK4) et adw-gtk3 (GTK3) |
 | `config/qt6ct/` | `~/.config/qt6ct/` | Palette Ghost pour les applis Qt (`QT_QPA_PLATFORMTHEME=qt6ct`), icônes Breeze sombres |
@@ -69,7 +68,6 @@ Fichiers utilisateur :
 cp -r home/. ~/
 cp -r config/. ~/.config/
 cp -r local/. ~/.local/
-cp -r claude/. ~/.claude/
 cp wallpapers/* ~/Pictures/
 ```
 
@@ -95,11 +93,13 @@ gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark
   se disputent `org.freedesktop.secrets` et kDrive perd sa connexion.
 - Hyprland ne lit pas `~/.config/autostart` : tout est lancé depuis le bloc
   `hyprland.start` de `hyprland.lua` (Waybar, hyprpaper, hypridle, hyprpolkitagent,
-  `pam_kwallet_init`, kDrive).
+  `pam_kwallet_init`, kDrive et Hermes Desktop). Hermes démarre après 5 secondes ;
+  l'application doit avoir été installée et lancée une première fois (`hermes desktop`).
 - Notifications : **dunst** (activé par D-Bus, thème Ghost dans `config/dunst/dunstrc`).
 - `~/.local/bin` n'est pas dans le `PATH` de Hyprland ni de Waybar : chemins complets
   dans les raccourcis et modules.
 - Raccourcis de workspaces en keycodes (`code:10`…`code:14`) pour fonctionner en AZERTY.
+- `Super+B` lance Firefox. Hyprpaper utilise `~/Pictures/4-GhostPastel.png`.
 
 ## Thème GTK
 
@@ -138,14 +138,3 @@ l'éteint après **30 min**. Il verrouille aussi avant une mise en veille.
 Le bouton `idle_inhibitor` de la Waybar (à gauche du bouton d'alimentation) le met en pause :
 cadenas gris = verrouillage actif, tasse violette = désactivé (pour lire, regarder
 une vidéo…). Il revient à « actif » à chaque nouvelle session.
-
-## Status line de Claude Code
-
-`claude/statusline.sh` extrait le niveau d'effort du JSON envoyé par Claude Code
-(starship ne l'affiche pas) puis appelle `starship statusline claude-code`.
-Rendu : `on 🤖 Opus 5.5 · high  ███░░░░░░░ 31%`, jauge violette, rose dès 70 %,
-rouge dès 90 %. Nécessite `jq`. Dans `~/.claude/settings.json` :
-
-```json
-"statusLine": { "type": "command", "command": "~/.claude/statusline.sh" }
-```
