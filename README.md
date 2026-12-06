@@ -133,7 +133,7 @@ exécuté : `Entrée` copie seulement la commande choisie dans le presse-papier
 ## Verrouillage automatique
 
 `hypridle` verrouille l'écran avec hyprlock après **5 min** d'inactivité et
-l'éteint après **30 min**. Il verrouille aussi avant une mise en veille.
+l'éteint après **15 min**. Il verrouille aussi avant une mise en veille.
 
 Le bouton `idle_inhibitor` de la Waybar (à gauche du bouton d'alimentation) le met en pause :
 cadenas gris = verrouillage actif, tasse violette = désactivé (pour lire, regarder
