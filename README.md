@@ -99,7 +99,7 @@ gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark
 - `~/.local/bin` n'est pas dans le `PATH` de Hyprland ni de Waybar : chemins complets
   dans les raccourcis et modules.
 - Raccourcis de workspaces en keycodes (`code:10`…`code:14`) pour fonctionner en AZERTY.
-- `Super+B` lance Firefox. Hyprpaper utilise `~/Pictures/4-GhostPastel.png`.
+- `Super+B` lance Firefox. Hyprpaper utilise `~/Pictures/6-GhostPastel-Nous-Girl.png` (illustration adaptée de [Nous Girl sur r/hermesagent](https://www.reddit.com/r/hermesagent/comments/1xqof0g/sharing_my_nousgirl_wallpaper/)).
 
 ## Thème GTK
 
