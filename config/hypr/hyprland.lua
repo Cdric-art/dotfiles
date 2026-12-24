@@ -56,10 +56,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("systemd-cat -t pam_kwallet_init sh -x /usr/lib/pam_kwallet_init")
 	-- Hermes Desktop : lancement après 5 secondes, sans reconstruire l’application
 	hl.exec_cmd('sleep 5 && exec "$HOME/.local/bin/hermes" desktop --skip-build')
-	-- kDrive (AUR kdrive-bin) : attend la Waybar (tray) et le service de secrets (KWallet, max 30 s)
-	hl.exec_cmd(
-		"sleep 5; for i in $(seq 30); do busctl --user list | grep -q org.freedesktop.secrets && break; sleep 1; done; kDrive"
-	)
+	-- Google Drive : gdrive-travail.timer (systemd utilisateur).
 end)
 
 -------------------------------
