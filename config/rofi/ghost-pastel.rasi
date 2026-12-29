@@ -1,0 +1,27 @@
+* {
+    font: "Inter 10";
+    background-color: transparent;
+    text-color: #eee5ea;
+    lavender: #979fec;
+    mint: #9de1be;
+    sky: #94d8f6;
+    peach: #ffbc98;
+    rose: #f3a5c5;
+    gold: #f5d992;
+}
+window { width: 540px; background-color: #100e14; border: 1px; border-color: @lavender; border-radius: 20px; padding: 18px 18px 9px 18px; }
+mainbox { children: [ inputbar, message, listview, box-help ]; spacing: 12px; }
+inputbar { children: [ prompt, entry, case-indicator ]; background-color: #211e2c; padding: 13px 16px; border-radius: 12px; spacing: 14px; }
+prompt { text-color: @sky; }
+entry { placeholder: "Rechercher une application…"; placeholder-color: #b6aabb; cursor-color: @rose; }
+case-indicator { text-color: @gold; }
+listview { lines: 7; columns: 1; fixed-height: false; spacing: 3px; scrollbar: false; }
+element { children: [ element-icon, element-text ]; padding: 8px 14px; spacing: 14px; border-radius: 10px; }
+element-icon { size: 26px; vertical-align: 0.5; }
+element-text { vertical-align: 0.5; text-color: inherit; highlight: bold #9de1be; }
+element selected.normal, element selected.active, element selected.urgent { background-color: #35304c; text-color: #e2dfff; }
+box-help { expand: false; orientation: horizontal; children: [ textbox-nav, textbox-open, textbox-close ]; padding: 8px 4px 0px; border: 1px 0px 0px; border-color: #332d3b; }
+textbox-nav, textbox-open, textbox-close { font: "Inter 9"; expand: true; }
+textbox-nav { content: "↑ ↓  Naviguer"; text-color: @peach; }
+textbox-open { content: "Entrée  Ouvrir"; horizontal-align: 0.5; text-color: @mint; }
+textbox-close { content: "Échap  Fermer"; horizontal-align: 1.0; text-color: @rose; }

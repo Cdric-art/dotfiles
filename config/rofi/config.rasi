@@ -1,0 +1,7 @@
+configuration {
+    show-icons: true;
+    icon-theme: "elementary";
+    drun-display-format: "{name}";
+    display-drun: "";
+}
+@theme "ghost-pastel"

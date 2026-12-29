@@ -1,0 +1,14 @@
+/* Ghost Pastel · Xfce */
+.xfce4-panel.background { background: #100e14; color: #eee5ea; border-bottom: 1px solid #39324b; }
+.xfce4-panel button { background: transparent; border: 0; box-shadow: none; padding: 0 6px; margin: 3px 1px; min-height: 0; border-radius: 7px; }
+.xfce4-panel button:hover { background: #282337; }
+.xfce4-panel button:checked { background: #35304c; color: #e2dfff; }
+#tasklist-2 button { padding: 0; margin: 3px 1px; min-width: 0; }
+#pager-4 button { color: #b7b2c7; min-width: 20px; font-weight: bold; }
+#pager-4 button:checked { background: #979fec; color: #100e14; }
+#clock-8 button { background: #211e2c; padding: 0 14px; border-radius: 14px; }
+#clock-8 button:hover { background: #35304c; }
+#pulseaudio-21 button { color: #ffbc98; }
+#actions-10 button { color: #9de1be; }
+#applicationsmenu-1 button { color: #94d8f6; }
+#systray-6 { color: #94d8f6; }
