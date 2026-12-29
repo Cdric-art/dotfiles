@@ -67,6 +67,7 @@
       <property name="&lt;Primary&gt;&lt;Super&gt;s" type="string" value="xfce4-screenshooter -r"/>
       <property name="&lt;Primary&gt;&lt;Super&gt;w" type="string" value="xfce4-screenshooter -w"/>
       <property name="&lt;Primary&gt;&lt;Super&gt;f" type="string" value="xfce4-screenshooter -f"/>
+      <property name="&lt;Super&gt;k" type="string" value="/home/cdrc/.local/bin/arch-aide"/>
     </property>
   </property>
   <property name="xfwm4" type="empty">
